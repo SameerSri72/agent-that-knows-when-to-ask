@@ -8,7 +8,16 @@ trained Dreamer models (an ensemble). One model drives; all of them watch the sa
              each model predicts the next second's 25 numbers (averaged over its own
              random samples); we take the variance across models of each number, then
              the average over the 25 numbers.
-All three judge the action the driving model wants to take.
+  ttc        hand-written baseline, no learning: 1 / time-to-collision with the car
+             directly ahead in our lane = closing speed / gap (0 when not closing).
+             Uses only what the agent's observation also contains.
+The three model signals judge the action the driving model wants to take.
+
+Help that lasts: when the backup drives it may set a slower speed target (also below
+20 m/s). highway-env keeps that target while Dreamer then chooses IDLE or a lane change,
+until Dreamer presses FASTER or SLOWER. Each episode therefore also counts
+  carry_steps     steps Dreamer drove while the speed target was last set by the backup
+  below20_steps   of those, steps with a target below 20 m/s (a speed Dreamer cannot choose)
 
 Two modes:
   analyze   no asking. Records all three signals at every step and reports, for each,
@@ -35,7 +44,7 @@ from eval.dreamer_agent import DreamerAgent
 
 TEST_SEED_START = 10_000
 PRACTICE_SEED_START = 30_000      # used only to set thresholds; never the test roads
-SIGNALS = ["own", "average", "disagree"]
+SIGNALS = ["own", "average", "disagree", "ttc"]
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--mode", required=True, choices=["analyze", "handover"])
@@ -79,9 +88,23 @@ def auroc(score, label_):
     return float((ranks[label_].sum() - n_pos * (n_pos + 1) / 2) / (n_pos * n_neg))
 
 
+def inv_time_to_collision():
+    """closing speed / gap to the car directly ahead in our lane; 0 if not closing or no car."""
+    u = env.unwrapped
+    ego = u.vehicle
+    front, _ = u.road.neighbour_vehicles(ego, ego.lane_index)
+    if front is None:
+        return 0.0
+    gap = max(float(ego.lane_distance_to(front)) - float(ego.LENGTH), 0.1)
+    closing = float(ego.speed - front.speed)
+    return closing / gap if closing > 0 else 0.0
+
+
 def compute_signals(want, own_risk, need, test_seed, step):
     """The requested signals for this step, judging the action the driver wants."""
     out = {}
+    if "ttc" in need:
+        out["ttc"] = inv_time_to_collision()
     if "own" in need:
         out["own"] = own_risk
     if "average" in need:
@@ -106,6 +129,7 @@ def episode(test_seed, need, rule):
     x_start = float(env.unwrapped.vehicle.position[0])
     done = truncated = False
     step, total, asks, speeds, records = 0, 0.0, 0, [], []
+    carry, below20, target_by_backup = 0, 0, False
     while not (done or truncated):
         want, risk = driver.act(obs, with_forecast="own" in need or "average" in need)
         own_risk = risk[args.k - 1] if risk else None
@@ -119,6 +143,15 @@ def episode(test_seed, need, rule):
             action = backup(obs, env)
             if action != want:
                 driver.took(action)
+            if action == 1:                        # backup's IDLE = it set the speed target itself
+                target_by_backup = True
+        else:
+            if action in (3, 4):                   # Dreamer's FASTER / SLOWER replaces the target
+                target_by_backup = False
+            if target_by_backup:
+                carry += 1
+                if env.unwrapped.vehicle.target_speed < 19.99:
+                    below20 += 1
         if use_watchers:
             for w in watchers:
                 w.took(action)
@@ -128,6 +161,7 @@ def episode(test_seed, need, rule):
         speeds.append(float(env.unwrapped.vehicle.speed))
         records.append({"step": step, "crash_now": bool(info["crashed"]), **sig})
     summary = {"crashed": bool(info["crashed"]), "return": total, "steps": step, "help_requests": asks,
+               "carry_steps": carry, "below20_steps": below20,
                "distance_m": float(env.unwrapped.vehicle.position[0]) - x_start,
                "mean_speed_mps": float(np.mean(speeds))}
     return summary, records
@@ -185,6 +219,7 @@ else:
                         "episode": ep, "test_seed": s, **summary})
         df = pd.DataFrame(eps)
         help_rate = df.help_requests.sum() / df.steps.sum()
+        carry_rate = df.carry_steps.sum() / df.steps.sum()
         k = int(df.crashed.sum())
         lo, hi = wilson_interval(k, len(df))
         if mode == "never":
@@ -193,7 +228,8 @@ else:
             name = f"{signal} ({rate:.0%})"
         else:
             name = "  random (same help)"
-        print(f"  {name:<22} crash {k / len(df):5.0%} ({lo:.0%}-{hi:.0%})   asks {help_rate:6.1%} of steps   "
+        print(f"  {name:<22} crash {k / len(df):5.0%} ({lo:.0%}-{hi:.0%})   asks {help_rate:6.1%}   "
+              f"+ backup speed still set {carry_rate:5.1%} of steps   "
               f"return {df['return'].mean():5.2f}   speed {df.mean_speed_mps.mean():4.1f} m/s", flush=True)
         rows.append(df)
         return help_rate

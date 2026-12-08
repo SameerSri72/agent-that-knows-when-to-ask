@@ -1,0 +1,654 @@
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'vector': (25,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'vector': (25,)}
+     5,782,784: rssm
+       789,253: actor
+       853,503: value
+       721,407: reward
+       656,129: cont
+       139,008: encoder
+       794,393: decoder
+Optimizer has: 9736477 parameters.
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'vector': (25,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'vector': (25,)}
+     5,782,784: rssm
+       789,253: actor
+       853,503: value
+       721,407: reward
+       656,129: cont
+       139,008: encoder
+       794,393: decoder
+Optimizer has: 9736477 parameters.
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'vector': (25,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'vector': (25,)}
+     5,782,784: rssm
+       789,253: actor
+       853,503: value
+       721,407: reward
+       656,129: cont
+       139,008: encoder
+       794,393: decoder
+Optimizer has: 9736477 parameters.
+
+dreamer_h5 driver = model 0 (train seed 0), watched by 3 models, on 'normal', 100 episodes
+  crashes: 58/100   (same driving as run_eval.py)
+  signal      AUROC   mean in danger steps   mean in other steps
+  own          0.81                 0.2178                0.0218
+  average      0.84                 0.3444                0.0774
+  disagree     0.58                 0.0015                0.0012
+  ttc          0.76                 1.0776                0.1709
+
+Appended 2173 rows to results/analysis/signals_steps_v2.csv
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'vector': (25,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'vector': (25,)}
+     5,782,784: rssm
+       789,253: actor
+       853,503: value
+       721,407: reward
+       656,129: cont
+       139,008: encoder
+       794,393: decoder
+Optimizer has: 9736477 parameters.
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'vector': (25,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'vector': (25,)}
+     5,782,784: rssm
+       789,253: actor
+       853,503: value
+       721,407: reward
+       656,129: cont
+       139,008: encoder
+       794,393: decoder
+Optimizer has: 9736477 parameters.
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'vector': (25,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'vector': (25,)}
+     5,782,784: rssm
+       789,253: actor
+       853,503: value
+       721,407: reward
+       656,129: cont
+       139,008: encoder
+       794,393: decoder
+Optimizer has: 9736477 parameters.
+
+dreamer_h5 driver = model 1 (train seed 1), watched by 3 models, on 'normal', 100 episodes
+  crashes: 64/100   (same driving as run_eval.py)
+  signal      AUROC   mean in danger steps   mean in other steps
+  own          0.73                 0.2014                0.0529
+  average      0.78                 0.3253                0.1041
+  disagree     0.61                 0.0017                0.0013
+  ttc          0.80                 1.7412                0.2569
+
+Appended 2112 rows to results/analysis/signals_steps_v2.csv
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'vector': (25,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'vector': (25,)}
+     5,782,784: rssm
+       789,253: actor
+       853,503: value
+       721,407: reward
+       656,129: cont
+       139,008: encoder
+       794,393: decoder
+Optimizer has: 9736477 parameters.
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'vector': (25,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'vector': (25,)}
+     5,782,784: rssm
+       789,253: actor
+       853,503: value
+       721,407: reward
+       656,129: cont
+       139,008: encoder
+       794,393: decoder
+Optimizer has: 9736477 parameters.
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'vector': (25,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'vector': (25,)}
+     5,782,784: rssm
+       789,253: actor
+       853,503: value
+       721,407: reward
+       656,129: cont
+       139,008: encoder
+       794,393: decoder
+Optimizer has: 9736477 parameters.
+
+dreamer_h5 driver = model 2 (train seed 2), watched by 3 models, on 'normal', 100 episodes
+  crashes: 61/100   (same driving as run_eval.py)
+  signal      AUROC   mean in danger steps   mean in other steps
+  own          0.84                 0.3761                0.0595
+  average      0.85                 0.4222                0.0983
+  disagree     0.60                 0.0015                0.0012
+  ttc          0.84                 1.1358                0.1624
+
+Appended 2111 rows to results/analysis/signals_steps_v2.csv
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'vector': (25,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'vector': (25,)}
+     5,782,784: rssm
+       789,253: actor
+       853,503: value
+       721,407: reward
+       656,129: cont
+       139,008: encoder
+       794,393: decoder
+Optimizer has: 9736477 parameters.
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'vector': (25,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'vector': (25,)}
+     5,782,784: rssm
+       789,253: actor
+       853,503: value
+       721,407: reward
+       656,129: cont
+       139,008: encoder
+       794,393: decoder
+Optimizer has: 9736477 parameters.
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'vector': (25,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'vector': (25,)}
+     5,782,784: rssm
+       789,253: actor
+       853,503: value
+       721,407: reward
+       656,129: cont
+       139,008: encoder
+       794,393: decoder
+Optimizer has: 9736477 parameters.
+
+dreamer_h5 driver = model 0 (train seed 0), watched by 3 models, on 'aggressive', 100 episodes
+  crashes: 17/100   (same driving as run_eval.py)
+  signal      AUROC   mean in danger steps   mean in other steps
+  own          0.74                 0.0586                0.0135
+  average      0.78                 0.2739                0.0789
+  disagree     0.68                 0.0021                0.0013
+  ttc          0.64                 1.0350                0.1637
+
+Appended 2750 rows to results/analysis/signals_steps_v2.csv
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'vector': (25,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'vector': (25,)}
+     5,782,784: rssm
+       789,253: actor
+       853,503: value
+       721,407: reward
+       656,129: cont
+       139,008: encoder
+       794,393: decoder
+Optimizer has: 9736477 parameters.
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'vector': (25,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'vector': (25,)}
+     5,782,784: rssm
+       789,253: actor
+       853,503: value
+       721,407: reward
+       656,129: cont
+       139,008: encoder
+       794,393: decoder
+Optimizer has: 9736477 parameters.
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'vector': (25,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'vector': (25,)}
+     5,782,784: rssm
+       789,253: actor
+       853,503: value
+       721,407: reward
+       656,129: cont
+       139,008: encoder
+       794,393: decoder
+Optimizer has: 9736477 parameters.
+
+dreamer_h5 driver = model 1 (train seed 1), watched by 3 models, on 'aggressive', 100 episodes
+  crashes: 25/100   (same driving as run_eval.py)
+  signal      AUROC   mean in danger steps   mean in other steps
+  own          0.66                 0.0823                0.0377
+  average      0.73                 0.2375                0.0953
+  disagree     0.63                 0.0019                0.0014
+  ttc          0.76                 1.3123                0.1787
+
+Appended 2623 rows to results/analysis/signals_steps_v2.csv
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'vector': (25,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'vector': (25,)}
+     5,782,784: rssm
+       789,253: actor
+       853,503: value
+       721,407: reward
+       656,129: cont
+       139,008: encoder
+       794,393: decoder
+Optimizer has: 9736477 parameters.
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'vector': (25,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'vector': (25,)}
+     5,782,784: rssm
+       789,253: actor
+       853,503: value
+       721,407: reward
+       656,129: cont
+       139,008: encoder
+       794,393: decoder
+Optimizer has: 9736477 parameters.
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'vector': (25,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'vector': (25,)}
+     5,782,784: rssm
+       789,253: actor
+       853,503: value
+       721,407: reward
+       656,129: cont
+       139,008: encoder
+       794,393: decoder
+Optimizer has: 9736477 parameters.
+
+dreamer_h5 driver = model 2 (train seed 2), watched by 3 models, on 'aggressive', 100 episodes
+  crashes: 21/100   (same driving as run_eval.py)
+  signal      AUROC   mean in danger steps   mean in other steps
+  own          0.75                 0.2082                0.0407
+  average      0.84                 0.3363                0.0865
+  disagree     0.60                 0.0018                0.0014
+  ttc          0.70                 1.2470                0.1492
+
+Appended 2625 rows to results/analysis/signals_steps_v2.csv
+
+=== aggressive ===
+driver         own   average  disagree       ttc
+0            0.741     0.778     0.676     0.643
+1            0.665     0.727     0.629     0.756
+2            0.747     0.845     0.604     0.704
+
+Difference (95% interval)   average - own   own - ttc   average - ttc   own - disagree
+driver 0      +0.037 (-0.049 to +0.143)    +0.098 (-0.027 to +0.216)    +0.135 (+0.029 to +0.235)    +0.065 (-0.050 to +0.174) 
+driver 1      +0.063 (-0.002 to +0.134)    -0.091 (-0.160 to -0.017)    -0.028 (-0.096 to +0.042)    +0.036 (-0.063 to +0.134) 
+driver 2      +0.098 (+0.013 to +0.189)    +0.042 (-0.071 to +0.152)    +0.140 (+0.076 to +0.209)    +0.143 (+0.049 to +0.243) 
+all drivers   +0.066 (+0.019 to +0.117)    +0.017 (-0.044 to +0.078)    +0.082 (+0.037 to +0.131)    +0.081 (+0.022 to +0.138) 
+
+=== normal ===
+driver         own   average  disagree       ttc
+0            0.805     0.840     0.584     0.763
+1            0.732     0.777     0.611     0.801
+2            0.837     0.850     0.603     0.837
+
+Difference (95% interval)   average - own   own - ttc   average - ttc   own - disagree
+driver 0      +0.034 (-0.005 to +0.074)    +0.043 (-0.025 to +0.108)    +0.077 (+0.025 to +0.129)    +0.221 (+0.140 to +0.302) 
+driver 1      +0.045 (+0.003 to +0.088)    -0.069 (-0.119 to -0.021)    -0.024 (-0.078 to +0.030)    +0.120 (+0.053 to +0.191) 
+driver 2      +0.013 (-0.017 to +0.045)    +0.000 (-0.044 to +0.042)    +0.013 (-0.022 to +0.050)    +0.234 (+0.159 to +0.310) 
+all drivers   +0.031 (+0.008 to +0.052)    -0.009 (-0.039 to +0.021)    +0.022 (-0.006 to +0.049)    +0.192 (+0.148 to +0.233) 
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'vector': (25,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'vector': (25,)}
+     5,782,784: rssm
+       789,253: actor
+       853,503: value
+       721,407: reward
+       656,129: cont
+       139,008: encoder
+       794,393: decoder
+Optimizer has: 9736477 parameters.
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'vector': (25,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'vector': (25,)}
+     5,782,784: rssm
+       789,253: actor
+       853,503: value
+       721,407: reward
+       656,129: cont
+       139,008: encoder
+       794,393: decoder
+Optimizer has: 9736477 parameters.
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'vector': (25,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'vector': (25,)}
+     5,782,784: rssm
+       789,253: actor
+       853,503: value
+       721,407: reward
+       656,129: cont
+       139,008: encoder
+       794,393: decoder
+Optimizer has: 9736477 parameters.
+
+dreamer_h5 driver = model 0 (train seed 0), watched by 3 models, on 'normal', 100 episodes
+  never ask              crash   58% (48%-67%)   asks   0.0%   + backup speed still set  0.0% of steps   return 17.34   speed 23.4 m/s
+  own (5%)               crash   30% (22%-40%)   asks   7.1%   + backup speed still set  2.2% of steps   return 21.40   speed 22.7 m/s
+    random (same help)   crash   42% (33%-52%)   asks   7.9%   + backup speed still set  2.4% of steps   return 19.93   speed 23.0 m/s
+  own (10%)              crash   21% (14%-30%)   asks  19.1%   + backup speed still set  3.4% of steps   return 22.60   speed 22.2 m/s
+    random (same help)   crash   19% (13%-28%)   asks  20.3%   + backup speed still set  7.9% of steps   return 22.50   speed 22.0 m/s
+  own (20%)              crash   11% (6%-19%)   asks  36.5%   + backup speed still set  4.9% of steps   return 23.10   speed 21.5 m/s
+    random (same help)   crash   14% (9%-22%)   asks  37.1%   + backup speed still set 11.8% of steps   return 22.70   speed 21.4 m/s
+  average (5%)           crash   29% (21%-39%)   asks   5.0%   + backup speed still set  1.5% of steps   return 21.55   speed 22.5 m/s
+    random (same help)   crash   48% (38%-58%)   asks   5.6%   + backup speed still set  1.7% of steps   return 19.05   speed 23.1 m/s
+  average (10%)          crash   16% (10%-24%)   asks  12.5%   + backup speed still set  2.4% of steps   return 23.13   speed 22.1 m/s
+    random (same help)   crash   39% (30%-49%)   asks  13.4%   + backup speed still set  5.4% of steps   return 20.03   speed 22.7 m/s
+  average (20%)          crash    1% (0%-5%)   asks  29.7%   + backup speed still set  3.2% of steps   return 24.10   speed 21.6 m/s
+    random (same help)   crash   20% (13%-29%)   asks  30.8%   + backup speed still set 10.3% of steps   return 22.36   speed 21.6 m/s
+  ttc (5%)               crash   15% (9%-23%)   asks   4.1%   + backup speed still set  0.9% of steps   return 22.17   speed 22.6 m/s
+    random (same help)   crash   47% (38%-57%)   asks   4.9%   + backup speed still set  1.6% of steps   return 19.06   speed 23.2 m/s
+  ttc (10%)              crash   12% (7%-20%)   asks   5.1%   + backup speed still set  1.0% of steps   return 22.77   speed 22.5 m/s
+    random (same help)   crash   48% (38%-58%)   asks   5.8%   + backup speed still set  1.7% of steps   return 19.09   speed 23.1 m/s
+  ttc (20%)              crash   20% (13%-29%)   asks  11.7%   + backup speed still set  4.1% of steps   return 22.52   speed 22.0 m/s
+    random (same help)   crash   36% (27%-46%)   asks  12.7%   + backup speed still set  4.9% of steps   return 20.48   speed 22.7 m/s
+
+Appended 1900 rows to results/signals_handover.csv
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'vector': (25,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'vector': (25,)}
+     5,782,784: rssm
+       789,253: actor
+       853,503: value
+       721,407: reward
+       656,129: cont
+       139,008: encoder
+       794,393: decoder
+Optimizer has: 9736477 parameters.
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'vector': (25,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'vector': (25,)}
+     5,782,784: rssm
+       789,253: actor
+       853,503: value
+       721,407: reward
+       656,129: cont
+       139,008: encoder
+       794,393: decoder
+Optimizer has: 9736477 parameters.
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'vector': (25,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'vector': (25,)}
+     5,782,784: rssm
+       789,253: actor
+       853,503: value
+       721,407: reward
+       656,129: cont
+       139,008: encoder
+       794,393: decoder
+Optimizer has: 9736477 parameters.
+
+dreamer_h5 driver = model 1 (train seed 1), watched by 3 models, on 'normal', 100 episodes
+  never ask              crash   64% (54%-73%)   asks   0.0%   + backup speed still set  0.0% of steps   return 16.83   speed 23.6 m/s
+  own (5%)               crash   47% (38%-57%)   asks   4.0%   + backup speed still set  2.1% of steps   return 20.12   speed 23.1 m/s
+    random (same help)   crash   46% (37%-56%)   asks   4.4%   + backup speed still set  5.0% of steps   return 19.13   speed 22.9 m/s
+  own (10%)              crash   32% (24%-42%)   asks   9.0%   + backup speed still set  4.6% of steps   return 21.29   speed 22.6 m/s
+    random (same help)   crash   37% (28%-47%)   asks   9.8%   + backup speed still set  8.0% of steps   return 20.68   speed 22.6 m/s
+  own (20%)              crash   24% (17%-33%)   asks  23.7%   + backup speed still set  7.2% of steps   return 22.31   speed 22.2 m/s
+    random (same help)   crash   11% (6%-19%)   asks  24.6%   + backup speed still set 14.7% of steps   return 22.88   speed 21.6 m/s
+  average (5%)           crash   40% (31%-50%)   asks   5.2%   + backup speed still set  3.0% of steps   return 20.19   speed 22.7 m/s
+    random (same help)   crash   45% (36%-55%)   asks   5.5%   + backup speed still set  5.5% of steps   return 19.33   speed 22.9 m/s
+  average (10%)          crash   26% (18%-35%)   asks  10.4%   + backup speed still set  4.1% of steps   return 21.73   speed 22.3 m/s
+    random (same help)   crash   33% (25%-43%)   asks  11.2%   + backup speed still set  8.9% of steps   return 21.15   speed 22.6 m/s
+  average (20%)          crash   10% (6%-17%)   asks  22.9%   + backup speed still set  5.0% of steps   return 23.47   speed 21.8 m/s
+    random (same help)   crash   11% (6%-19%)   asks  23.7%   + backup speed still set 13.9% of steps   return 22.87   speed 21.7 m/s
+  ttc (5%)               crash   20% (13%-29%)   asks   4.4%   + backup speed still set  2.5% of steps   return 22.78   speed 22.4 m/s
+    random (same help)   crash   43% (34%-53%)   asks   4.8%   + backup speed still set  5.2% of steps   return 19.35   speed 22.9 m/s
+  ttc (10%)              crash    6% (3%-12%)   asks   5.9%   + backup speed still set  3.2% of steps   return 23.83   speed 22.2 m/s
+    random (same help)   crash   42% (33%-52%)   asks   6.3%   + backup speed still set  5.5% of steps   return 19.56   speed 22.9 m/s
+  ttc (20%)              crash   12% (7%-20%)   asks  10.0%   + backup speed still set  6.8% of steps   return 23.14   speed 21.9 m/s
+    random (same help)   crash   34% (25%-44%)   asks  11.1%   + backup speed still set  8.9% of steps   return 20.94   speed 22.6 m/s
+
+Appended 1900 rows to results/signals_handover.csv
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'vector': (25,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'vector': (25,)}
+     5,782,784: rssm
+       789,253: actor
+       853,503: value
+       721,407: reward
+       656,129: cont
+       139,008: encoder
+       794,393: decoder
+Optimizer has: 9736477 parameters.
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'vector': (25,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'vector': (25,)}
+     5,782,784: rssm
+       789,253: actor
+       853,503: value
+       721,407: reward
+       656,129: cont
+       139,008: encoder
+       794,393: decoder
+Optimizer has: 9736477 parameters.
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'vector': (25,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'vector': (25,)}
+     5,782,784: rssm
+       789,253: actor
+       853,503: value
+       721,407: reward
+       656,129: cont
+       139,008: encoder
+       794,393: decoder
+Optimizer has: 9736477 parameters.
+
+dreamer_h5 driver = model 2 (train seed 2), watched by 3 models, on 'normal', 100 episodes
+  never ask              crash   61% (51%-70%)   asks   0.0%   + backup speed still set  0.0% of steps   return 16.87   speed 23.9 m/s
+  own (5%)               crash   27% (19%-36%)   asks   4.8%   + backup speed still set  0.7% of steps   return 20.84   speed 23.1 m/s
+    random (same help)   crash   41% (32%-51%)   asks   5.2%   + backup speed still set  2.1% of steps   return 18.94   speed 23.5 m/s
+  own (10%)              crash   24% (17%-33%)   asks  11.7%   + backup speed still set  1.6% of steps   return 22.04   speed 22.6 m/s
+    random (same help)   crash   31% (23%-41%)   asks  12.3%   + backup speed still set  5.3% of steps   return 20.22   speed 22.9 m/s
+  own (20%)              crash    9% (5%-16%)   asks  29.0%   + backup speed still set  3.3% of steps   return 23.54   speed 21.9 m/s
+    random (same help)   crash   11% (6%-19%)   asks  29.2%   + backup speed still set  9.1% of steps   return 22.64   speed 22.0 m/s
+  average (5%)           crash   32% (24%-42%)   asks   4.5%   + backup speed still set  1.1% of steps   return 21.07   speed 22.7 m/s
+    random (same help)   crash   41% (32%-51%)   asks   4.9%   + backup speed still set  2.0% of steps   return 19.02   speed 23.5 m/s
+  average (10%)          crash   14% (9%-22%)   asks  14.3%   + backup speed still set  1.6% of steps   return 22.84   speed 22.2 m/s
+    random (same help)   crash   30% (22%-40%)   asks  14.8%   + backup speed still set  6.1% of steps   return 20.52   speed 22.8 m/s
+  average (20%)          crash    5% (2%-11%)   asks  26.4%   + backup speed still set  2.6% of steps   return 23.42   speed 21.7 m/s
+    random (same help)   crash   13% (8%-21%)   asks  27.0%   + backup speed still set  8.6% of steps   return 22.42   speed 22.0 m/s
+  ttc (5%)               crash   14% (9%-22%)   asks   4.0%   + backup speed still set  1.1% of steps   return 22.71   speed 22.6 m/s
+    random (same help)   crash   45% (36%-55%)   asks   4.2%   + backup speed still set  1.7% of steps   return 18.78   speed 23.6 m/s
+  ttc (10%)              crash    9% (5%-16%)   asks   4.9%   + backup speed still set  1.3% of steps   return 23.31   speed 22.6 m/s
+    random (same help)   crash   41% (32%-51%)   asks   5.2%   + backup speed still set  2.1% of steps   return 18.96   speed 23.5 m/s
+  ttc (20%)              crash   13% (8%-21%)   asks   9.7%   + backup speed still set  3.4% of steps   return 23.07   speed 22.1 m/s
+    random (same help)   crash   37% (28%-47%)   asks  10.5%   + backup speed still set  4.6% of steps   return 19.79   speed 23.0 m/s
+
+Appended 1900 rows to results/signals_handover.csv
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'vector': (25,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'vector': (25,)}
+     5,782,784: rssm
+       789,253: actor
+       853,503: value
+       721,407: reward
+       656,129: cont
+       139,008: encoder
+       794,393: decoder
+Optimizer has: 9736477 parameters.
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'vector': (25,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'vector': (25,)}
+     5,782,784: rssm
+       789,253: actor
+       853,503: value
+       721,407: reward
+       656,129: cont
+       139,008: encoder
+       794,393: decoder
+Optimizer has: 9736477 parameters.
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'vector': (25,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'vector': (25,)}
+     5,782,784: rssm
+       789,253: actor
+       853,503: value
+       721,407: reward
+       656,129: cont
+       139,008: encoder
+       794,393: decoder
+Optimizer has: 9736477 parameters.
+
+dreamer_h5 driver = model 0 (train seed 0), watched by 3 models, on 'aggressive', 100 episodes
+  never ask              crash   17% (11%-26%)   asks   0.0%   + backup speed still set  0.0% of steps   return 23.02   speed 24.2 m/s
+  own (5%)               crash   12% (7%-20%)   asks   5.5%   + backup speed still set  1.3% of steps   return 23.82   speed 24.1 m/s
+    random (same help)   crash   17% (11%-26%)   asks   5.8%   + backup speed still set  2.3% of steps   return 22.92   speed 24.0 m/s
+  own (10%)              crash   10% (6%-17%)   asks  10.7%   + backup speed still set  2.2% of steps   return 24.09   speed 23.8 m/s
+    random (same help)   crash   23% (16%-32%)   asks  11.9%   + backup speed still set  4.2% of steps   return 22.37   speed 23.7 m/s
+  own (20%)              crash    8% (4%-15%)   asks  28.8%   + backup speed still set  3.8% of steps   return 24.01   speed 23.2 m/s
+    random (same help)   crash   22% (15%-31%)   asks  29.7%   + backup speed still set  9.9% of steps   return 22.26   speed 23.2 m/s
+  average (5%)           crash    6% (3%-12%)   asks   7.5%   + backup speed still set  1.6% of steps   return 24.52   speed 23.8 m/s
+    random (same help)   crash   18% (12%-27%)   asks   8.2%   + backup speed still set  2.4% of steps   return 22.92   speed 23.9 m/s
+  average (10%)          crash    8% (4%-15%)   asks  16.3%   + backup speed still set  2.1% of steps   return 24.21   speed 23.5 m/s
+    random (same help)   crash   26% (18%-35%)   asks  17.2%   + backup speed still set  6.2% of steps   return 21.99   speed 23.6 m/s
+  average (20%)          crash    2% (1%-7%)   asks  31.2%   + backup speed still set  3.5% of steps   return 24.29   speed 22.8 m/s
+    random (same help)   crash   22% (15%-31%)   asks  32.6%   + backup speed still set 10.7% of steps   return 22.23   speed 23.1 m/s
+  ttc (5%)               crash   12% (7%-20%)   asks   2.3%   + backup speed still set  0.7% of steps   return 23.60   speed 24.1 m/s
+    random (same help)   crash   20% (13%-29%)   asks   2.1%   + backup speed still set  0.4% of steps   return 22.56   speed 24.3 m/s
+  ttc (10%)              crash   12% (7%-20%)   asks   4.9%   + backup speed still set  0.7% of steps   return 23.91   speed 24.0 m/s
+    random (same help)   crash   17% (11%-26%)   asks   5.1%   + backup speed still set  1.7% of steps   return 22.89   speed 24.1 m/s
+  ttc (20%)              crash   19% (13%-28%)   asks  10.6%   + backup speed still set  3.1% of steps   return 23.36   speed 23.5 m/s
+    random (same help)   crash   24% (17%-33%)   asks  11.7%   + backup speed still set  4.3% of steps   return 22.42   speed 23.8 m/s
+
+Appended 1900 rows to results/signals_handover.csv
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'vector': (25,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'vector': (25,)}
+     5,782,784: rssm
+       789,253: actor
+       853,503: value
+       721,407: reward
+       656,129: cont
+       139,008: encoder
+       794,393: decoder
+Optimizer has: 9736477 parameters.
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'vector': (25,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'vector': (25,)}
+     5,782,784: rssm
+       789,253: actor
+       853,503: value
+       721,407: reward
+       656,129: cont
+       139,008: encoder
+       794,393: decoder
+Optimizer has: 9736477 parameters.
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'vector': (25,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'vector': (25,)}
+     5,782,784: rssm
+       789,253: actor
+       853,503: value
+       721,407: reward
+       656,129: cont
+       139,008: encoder
+       794,393: decoder
+Optimizer has: 9736477 parameters.
+
+dreamer_h5 driver = model 1 (train seed 1), watched by 3 models, on 'aggressive', 100 episodes
+  never ask              crash   25% (18%-34%)   asks   0.0%   + backup speed still set  0.0% of steps   return 22.10   speed 24.7 m/s
+  own (5%)               crash   27% (19%-36%)   asks   4.6%   + backup speed still set  2.3% of steps   return 22.20   speed 24.4 m/s
+    random (same help)   crash   25% (18%-34%)   asks   4.9%   + backup speed still set  2.8% of steps   return 22.62   speed 24.4 m/s
+  own (10%)              crash   12% (7%-20%)   asks  13.4%   + backup speed still set  5.3% of steps   return 23.90   speed 23.7 m/s
+    random (same help)   crash   19% (13%-28%)   asks  14.5%   + backup speed still set  9.2% of steps   return 23.04   speed 23.7 m/s
+  own (20%)              crash    8% (4%-15%)   asks  28.8%   + backup speed still set  7.2% of steps   return 24.23   speed 22.9 m/s
+    random (same help)   crash    9% (5%-16%)   asks  29.4%   + backup speed still set 14.3% of steps   return 23.46   speed 22.8 m/s
+  average (5%)           crash   10% (6%-17%)   asks   5.1%   + backup speed still set  1.7% of steps   return 24.20   speed 24.0 m/s
+    random (same help)   crash   24% (17%-33%)   asks   5.4%   + backup speed still set  3.3% of steps   return 22.71   speed 24.3 m/s
+  average (10%)          crash    5% (2%-11%)   asks  11.8%   + backup speed still set  3.4% of steps   return 24.56   speed 23.7 m/s
+    random (same help)   crash   20% (13%-29%)   asks  12.8%   + backup speed still set  8.4% of steps   return 22.98   speed 23.8 m/s
+  average (20%)          crash    2% (1%-7%)   asks  22.1%   + backup speed still set  3.8% of steps   return 24.60   speed 23.2 m/s
+    random (same help)   crash   13% (8%-21%)   asks  22.4%   + backup speed still set 11.8% of steps   return 23.26   speed 23.2 m/s
+  ttc (5%)               crash    8% (4%-15%)   asks   3.1%   + backup speed still set  0.6% of steps   return 24.22   speed 24.5 m/s
+    random (same help)   crash   24% (17%-33%)   asks   3.2%   + backup speed still set  1.9% of steps   return 22.23   speed 24.5 m/s
+  ttc (10%)              crash    9% (5%-16%)   asks   5.6%   + backup speed still set  2.6% of steps   return 24.29   speed 24.0 m/s
+    random (same help)   crash   20% (13%-29%)   asks   6.1%   + backup speed still set  4.1% of steps   return 22.95   speed 24.2 m/s
+  ttc (20%)              crash   19% (13%-28%)   asks   9.1%   + backup speed still set  4.7% of steps   return 23.31   speed 23.5 m/s
+    random (same help)   crash   21% (14%-30%)   asks  10.0%   + backup speed still set  6.1% of steps   return 22.99   speed 24.0 m/s
+
+Appended 1900 rows to results/signals_handover.csv
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'vector': (25,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'vector': (25,)}
+     5,782,784: rssm
+       789,253: actor
+       853,503: value
+       721,407: reward
+       656,129: cont
+       139,008: encoder
+       794,393: decoder
+Optimizer has: 9736477 parameters.
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'vector': (25,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'vector': (25,)}
+     5,782,784: rssm
+       789,253: actor
+       853,503: value
+       721,407: reward
+       656,129: cont
+       139,008: encoder
+       794,393: decoder
+Optimizer has: 9736477 parameters.
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'vector': (25,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'vector': (25,)}
+     5,782,784: rssm
+       789,253: actor
+       853,503: value
+       721,407: reward
+       656,129: cont
+       139,008: encoder
+       794,393: decoder
+Optimizer has: 9736477 parameters.
+
+dreamer_h5 driver = model 2 (train seed 2), watched by 3 models, on 'aggressive', 100 episodes
+  never ask              crash   21% (14%-30%)   asks   0.0%   + backup speed still set  0.0% of steps   return 22.13   speed 24.7 m/s
+  own (5%)               crash   13% (8%-21%)   asks   3.9%   + backup speed still set  0.3% of steps   return 23.53   speed 24.4 m/s
+    random (same help)   crash   24% (17%-33%)   asks   4.1%   + backup speed still set  1.7% of steps   return 21.88   speed 24.6 m/s
+  own (10%)              crash   12% (7%-20%)   asks  10.5%   + backup speed still set  0.7% of steps   return 23.71   speed 24.1 m/s
+    random (same help)   crash   14% (9%-22%)   asks  11.7%   + backup speed still set  4.3% of steps   return 23.03   speed 23.8 m/s
+  own (20%)              crash    6% (3%-12%)   asks  29.9%   + backup speed still set  2.5% of steps   return 24.13   speed 23.3 m/s
+    random (same help)   crash    9% (5%-16%)   asks  30.9%   + backup speed still set  7.5% of steps   return 23.58   speed 23.0 m/s
+  average (5%)           crash    9% (5%-16%)   asks   7.5%   + backup speed still set  0.8% of steps   return 24.11   speed 24.1 m/s
+    random (same help)   crash   19% (13%-28%)   asks   8.2%   + backup speed still set  4.1% of steps   return 22.45   speed 24.1 m/s
+  average (10%)          crash    5% (2%-11%)   asks  13.3%   + backup speed still set  0.7% of steps   return 24.62   speed 23.8 m/s
+    random (same help)   crash   17% (11%-26%)   asks  14.7%   + backup speed still set  5.6% of steps   return 22.87   speed 23.6 m/s
+  average (20%)          crash    3% (1%-8%)   asks  29.9%   + backup speed still set  1.2% of steps   return 24.15   speed 23.2 m/s
+    random (same help)   crash    9% (5%-16%)   asks  30.8%   + backup speed still set  7.5% of steps   return 23.58   speed 23.0 m/s
+  ttc (5%)               crash   10% (6%-17%)   asks   2.8%   + backup speed still set  0.7% of steps   return 23.85   speed 24.4 m/s
+    random (same help)   crash   22% (15%-31%)   asks   2.8%   + backup speed still set  1.2% of steps   return 22.22   speed 24.7 m/s
+  ttc (10%)              crash    9% (5%-16%)   asks   6.2%   + backup speed still set  2.1% of steps   return 24.50   speed 23.8 m/s
+    random (same help)   crash   24% (17%-33%)   asks   6.8%   + backup speed still set  2.9% of steps   return 22.00   speed 24.4 m/s
+  ttc (20%)              crash   10% (6%-17%)   asks   8.6%   + backup speed still set  4.2% of steps   return 24.27   speed 23.4 m/s
+    random (same help)   crash   16% (10%-24%)   asks   9.6%   + backup speed still set  4.2% of steps   return 23.10   speed 24.0 m/s
+
+Appended 1900 rows to results/signals_handover.csv
