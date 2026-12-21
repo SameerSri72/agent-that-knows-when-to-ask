@@ -130,6 +130,8 @@ def episode(test_seed, need, rule):
     done = truncated = False
     step, total, asks, speeds, records = 0, 0.0, 0, [], []
     carry, below20, target_by_backup = 0, 0, False
+    drivers = []                                   # who drove each second: "dreamer" or "backup"
+    front_before = rear_before = None
     while not (done or truncated):
         want, risk = driver.act(obs, with_forecast="own" in need or "average" in need)
         own_risk = risk[args.k - 1] if risk else None
@@ -138,7 +140,8 @@ def episode(test_seed, need, rule):
                 w.watch(obs, rng_seed=9_000_000 + test_seed * 1000 + step * 10 + i)
         sig = compute_signals(want, own_risk, need, test_seed, step)
         action = want
-        if rule(sig, coin):
+        rule_hit = rule(sig, coin)
+        if rule_hit:
             asks += 1
             action = backup(obs, env)
             if action != want:
@@ -155,12 +158,29 @@ def episode(test_seed, need, rule):
         if use_watchers:
             for w in watchers:
                 w.took(action)
+        drivers.append("backup" if rule_hit else "dreamer")
+        u = env.unwrapped
+        front_before, rear_before = u.road.neighbour_vehicles(u.vehicle, u.vehicle.lane_index)
+        speed_before = float(u.vehicle.speed)
         obs, reward, done, truncated, info = env.step(action)
         step += 1
         total += reward
         speeds.append(float(env.unwrapped.vehicle.speed))
         records.append({"step": step, "crash_now": bool(info["crashed"]), **sig})
+    crash_type, last3 = "", ""
+    if info["crashed"]:
+        u = env.unwrapped
+        others = [v for v in u.road.vehicles if v is not u.vehicle and v.crashed]
+        if any(v is front_before for v in others):
+            crash_type = "rear_end"            # we drove into the car ahead
+        elif any(v is rear_before for v in others):
+            crash_type = "hit_from_behind"     # the car behind drove into us
+        else:
+            crash_type = "side_or_lane_change"
+        last3 = ",".join(drivers[-3:])          # who drove the last 3 seconds, oldest first
     summary = {"crashed": bool(info["crashed"]), "return": total, "steps": step, "help_requests": asks,
+               "crash_type": crash_type, "drivers_last3": last3,
+               "speed_before_crash_mps": speed_before if info["crashed"] else np.nan,
                "carry_steps": carry, "below20_steps": below20,
                "distance_m": float(env.unwrapped.vehicle.position[0]) - x_start,
                "mean_speed_mps": float(np.mean(speeds))}
@@ -231,6 +251,12 @@ else:
         print(f"  {name:<22} crash {k / len(df):5.0%} ({lo:.0%}-{hi:.0%})   asks {help_rate:6.1%}   "
               f"+ backup speed still set {carry_rate:5.1%} of steps   "
               f"return {df['return'].mean():5.2f}   speed {df.mean_speed_mps.mean():4.1f} m/s", flush=True)
+        c = df[df.crashed]
+        if len(c):
+            types = ", ".join(f"{t} {n}" for t, n in c.crash_type.value_counts().items())
+            backup_last = int(c.drivers_last3.str.contains("backup").sum())
+            print(f"      crash types: {types};  backup drove in the last 3 s of {backup_last}/{len(c)} crashes;"
+                  f"  mean speed before crash {c.speed_before_crash_mps.mean():.1f} m/s", flush=True)
         rows.append(df)
         return help_rate
 
