@@ -14,11 +14,12 @@ A driving simulator gives fast, measurable feedback on every decision (did the c
 
 1. **Why the agents crash.** Almost all crashes are rear-ends: braking too late at high speed, or getting stuck behind a slower car (our car cannot drive slower than 20 m/s; only a lane change helps).
 2. **Dreamer's world model sees many crashes coming.** Its own crash forecast is clearly higher in the seconds before a crash (AUROC 0.73–0.84), but its driving policy reacts too late.
-3. **Asking for help works, and every warning signal beats asking at random.** When Dreamer hands control to a careful backup driver at the moments a signal flags, crashes fall from about 61% to as low as 5–9% on normal traffic.
+3. **Asking for help works, and the best signals clearly beat asking at random.** When Dreamer hands control to a careful backup driver at the moments a signal flags, crashes fall from about 61% to as low as 5–9% on normal traffic. Road by road, time-to-collision and the average forecast avoid clearly more crashes than random asking with the same help on both traffic types; the single model's own forecast does so on unseen traffic, but not clearly on normal traffic.
 4. **On familiar traffic, a one-line hand-written rule asks best.** Time-to-collision (gap to the car ahead ÷ closing speed) cuts crashes to 9% while asking at only about 5% of steps; the world-model signals need about 5 times more help to come close.
 5. **On unseen traffic, averaging several world models works best.** The average crash forecast of 3 independently trained world models matches time-to-collision at low help and beats it at high help (2% crashes); a single model's own forecast falls behind.
 6. **Ranking scores can mislead.** By AUROC, the world model's own forecast and time-to-collision warn equally well, yet in the actual handover the rule is far more efficient. Warning signals have to be tested in the closed loop.
 7. **Disagreement between models is a weak warning** (AUROC 0.58–0.68): models trained the same way tend to agree even when they are wrong.
+8. **Giving control back is risky too.** When the backup brakes below 20 m/s and hands back after one second, Dreamer finds itself at a speed it never saw in training and often makes an unsafe lane change. This is why asking more often with time-to-collision can lead to more crashes.
 
 Limits: 3 training runs per agent, a rule-based backup driver standing in for a human, one simulator, and the two "unseen" traffic types turned out to be either nearly impossible (dense) or easier (aggressive) rather than a fair harder test. Details below.
 
@@ -127,7 +128,30 @@ Dreamer drives; when a signal is above its threshold, the current backup driver 
 - **Aggressive traffic:** the average forecast matches time-to-collision at low help and is best with more help; the single model's own forecast is weakest.
 - Although own forecast and time-to-collision have the same AUROC, the rule is much better at choosing *which few moments* to ask: it flags the seconds just before a rear-end, the most common crash.
 - **Help that lasts:** after the backup drives, its speed setting can stay in effect while Dreamer continues. This added 1–5% of steps for the signals and 2–3 times more for random asking, so the gaps to random are, if anything, understated.
-- Not yet understood: for time-to-collision on normal traffic, asking more (10.5% of steps) gave more crashes (15%) than asking less (5.3%, 9%).
+
+**Road by road** (same roads, same traffic): crashes avoided per 100 roads by the signal compared with random asking at the same help, pooled over 3 drivers and 3 thresholds, with 95% intervals from resampling roads:
+
+| Traffic | Signal | Only random crashed | Only signal crashed | Advantage (95% interval) |
+|---|---|---|---|---|
+| Normal | Time-to-collision | 298 | 46 | **28.0** (22.2 to 34.0) |
+| Normal | Average forecast | 187 | 80 | **11.9** (6.8 to 16.8) |
+| Normal | Own forecast | 152 | 125 | 3.0 (−2.1 to 7.9) |
+| Aggressive | Average forecast | 152 | 34 | **13.1** (9.4 to 17.1) |
+| Aggressive | Time-to-collision | 141 | 61 | **8.9** (4.2 to 13.7) |
+| Aggressive | Own forecast | 122 | 68 | **6.0** (2.3 to 9.7) |
+
+With the current backup, the own forecast on normal traffic is not clearly better than random (its interval includes 0); in the first experiment, with the earlier backup, it was (Result 3).
+
+**Handing control back.** For time-to-collision on normal traffic, asking more (aimed at 20% of steps) gave more crashes than asking less (aimed at 10%): 45 vs 27 crashes over 3 drivers. A check that logs every crash (`results/ttc_check.csv`) shows why:
+
+| | Aimed at 10% | Aimed at 20% |
+|---|---|---|
+| Crashes (3 drivers) | 27 | 45 |
+| Side / lane-change crashes | 19 | 42 |
+| Dreamer driving at the crash second | 19 | 38 |
+| Dreamer's speed just before those crashes | 17.4 m/s | 14.2 m/s |
+
+The backup brakes, often below 20 m/s, and hands back after one second. Dreamer has never driven that slowly in training (its lowest speed is 20 m/s) and often changes lane into faster traffic. The most common pattern in the last three seconds is Dreamer → backup → Dreamer. So the extra crashes come from handing control back in an unfamiliar state, not from asking at the wrong moments.
 
 ### 6. Unseen traffic, no asking
 
@@ -155,6 +179,8 @@ Neither condition is the "harder but fair" test we intended. In dense traffic th
 - The ensemble has only 3 models, and the driving model is one of them.
 - The share of steps with help can only be aimed at, not fixed, so signals are compared at somewhat different amounts of help.
 - Driving is dominated by rear-end crashes, which is exactly the situation time-to-collision is built for.
+- Intervals (bootstrap and Wilson) cover variation between roads, not between training runs.
+- Help is handed back after one second, whatever the car's state; a backup that restores a normal speed before handing back was not tested.
 
 ## How to run
 
@@ -200,7 +226,7 @@ python -m eval.run_signals --mode handover --signals own,average,ttc --models <r
 | `eval/run_handover.py` | Dreamer asks for help on its own forecast vs. random asking |
 | `eval/run_signals.py` | Warning signals (own, average, disagreement, time-to-collision) with 3 models: analysis and handover |
 | `eval/compare_signals.py` | AUROC of each signal and differences with 95% bootstrap intervals |
-| `results/` | All results (CSV); `eval_backup.csv` is the first backup driver, `eval_backup_v2.csv` the current one; `signals_handover.csv` and `analysis/signals_steps_v2.csv` hold Results 4–5; `overnight_log.txt` their printouts |
+| `results/` | All results (CSV); `eval_backup.csv` is the first backup driver, `eval_backup_v2.csv` the current one; `signals_handover.csv` and `analysis/signals_steps_v2.csv` hold Results 4–5; `overnight_log.txt` their printouts; `ttc_check.csv` the crash-by-crash check of handing control back |
 | `assets/` | GIFs used in this README |
 
 Trained models (`models/`) and training logs (`logs/`) are not stored in the repository.
