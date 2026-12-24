@@ -4,6 +4,8 @@
 
 This project studies that question in a driving simulator, with a world-model agent (DreamerV3). It is a small, ongoing research project.
 
+📄 **Preprint:** [An Agent That Knows When to Ask: Testing Warning Signals for Handing Control to a Backup Driver](https://www.preprints.org/manuscript/202612.2595/v1) (Preprints.org, 2026). DOI: [10.20944/preprints202612.2595.v1](https://doi.org/10.20944/preprints202612.2595.v1). See [Citation](#citation) below.
+
 ## Motivation
 
 I build an LLM-based agent that designs Piping and Instrumentation Diagrams (P&IDs) for chemical plants. A key question for that agent is when to decide on its own and when to ask the engineer. Engineering design gives slow and expensive feedback, so the question is hard to study there directly.
@@ -252,14 +254,30 @@ To reproduce the exact package versions used for the baseline results, use `requ
 - [x] Warning signals with 3 models: own forecast, average forecast, disagreement
 - [x] Unseen traffic: dense and aggressive
 - [x] Hand-written baseline (time-to-collision), confidence intervals, handover with own / average / time-to-collision
-- [ ] Write-up as a short workshop paper
+- [x] Preprint on Preprints.org ([DOI](https://doi.org/10.20944/preprints202612.2595.v1))
+- [ ] Short workshop paper
 
 ## Built on
 
 - [highway-env](https://github.com/Farama-Foundation/HighwayEnv): the driving simulator
 - [Stable-Baselines3](https://github.com/DLR-RM/stable-baselines3): the DQN and PPO implementations
 - [r2dreamer](https://github.com/NM512/r2dreamer): the DreamerV3 implementation used
-- Hafner et al., *Mastering Diverse Domains through World Models* (DreamerV3)
+- Hafner et al., *Mastering diverse control tasks through world models*, Nature, 2025 (DreamerV3)
+
+## Citation
+
+If you use this code or these results, please cite the preprint:
+
+```bibtex
+@article{srivastava2026agent,
+  title   = {An Agent That Knows When to Ask: Testing Warning Signals for Handing Control to a Backup Driver},
+  author  = {Srivastava, Sameer},
+  journal = {Preprints},
+  year    = {2026},
+  doi     = {10.20944/preprints202612.2595.v1},
+  url     = {https://www.preprints.org/manuscript/202612.2595/v1}
+}
+```
 
 ## License
 
